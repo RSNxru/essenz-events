@@ -1,0 +1,82 @@
+name: essenz-events
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: essenz_events_redis
+    restart: unless-stopped
+    ports:
+      # 6380 en el host para no chocar con el redis de essenz-notifications (6379)
+      - "6380:6379"
+    volumes:
+      - essenz_events_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  db:
+    image: postgres:16-alpine
+    container_name: essenz_events_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-essenz_events}
+      POSTGRES_USER: ${POSTGRES_USER:-essenz}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-essenz_dev_password}
+    volumes:
+      - essenz_events_pgdata:/var/lib/postgresql/data
+    ports:
+      # 5433 en el host para no chocar con el postgres de essenz-auth (5432)
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-essenz} -d ${POSTGRES_DB:-essenz_events}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: essenz_events_web
+    restart: unless-stopped
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      # Hot-reload: el código del host se monta dentro del contenedor
+      - .:/app
+    ports:
+      # 8002 en el host para no chocar con auth (8000) y notifications (8001)
+      - "8002:8000"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: essenz_events_worker
+    restart: unless-stopped
+    command: celery -A config worker --loglevel=info
+    volumes:
+      # Ojo: celery NO recarga código solo; tras editar tasks/handlers ->
+      # docker compose restart worker
+      - .:/app
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  essenz_events_pgdata:
+  essenz_events_redisdata:

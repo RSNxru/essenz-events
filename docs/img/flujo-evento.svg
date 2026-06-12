@@ -1,0 +1,71 @@
+<svg width="860" height="430" viewBox="0 0 860 430" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="f" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#5f5e5a"/>
+    </marker>
+    <marker id="frojo" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#a33b3b"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="20" width="820" height="390" rx="12" fill="#fafaf8" stroke="#d3d1c7"/>
+  <text x="40" y="52" font-size="15" font-weight="600" fill="#444441">El viaje de un evento</text>
+
+  <!-- Fase API -->
+  <rect x="40" y="80" width="150" height="70" rx="8" fill="#f1efe8" stroke="#b4b2a9"/>
+  <text x="115" y="110" font-size="13" font-weight="600" fill="#444441" text-anchor="middle">1 · POST</text>
+  <text x="115" y="130" font-size="11" fill="#5f5e5a" text-anchor="middle">/api/v1/events/</text>
+
+  <rect x="250" y="80" width="150" height="70" rx="8" fill="#e8f0fb" stroke="#2c5f9e"/>
+  <text x="325" y="105" font-size="13" font-weight="600" fill="#1d4470" text-anchor="middle">2 · valida y persiste</text>
+  <text x="325" y="125" font-size="11" fill="#2c5f9e" text-anchor="middle">estado RECEIVED</text>
+  <text x="325" y="141" font-size="11" fill="#2c5f9e" text-anchor="middle">responde 202 ya</text>
+
+  <rect x="460" y="80" width="150" height="70" rx="8" fill="#eeedfe" stroke="#534ab7"/>
+  <text x="535" y="105" font-size="13" font-weight="600" fill="#3c3489" text-anchor="middle">3 · encola en Redis</text>
+  <text x="535" y="125" font-size="11" fill="#534ab7" text-anchor="middle">process_event.delay(</text>
+  <text x="535" y="141" font-size="11" fill="#534ab7" text-anchor="middle">uuid)</text>
+
+  <rect x="670" y="80" width="150" height="70" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+  <text x="745" y="105" font-size="13" font-weight="600" fill="#085041" text-anchor="middle">4 · worker toma</text>
+  <text x="745" y="125" font-size="11" fill="#0f6e56" text-anchor="middle">lee el Event de la DB</text>
+  <text x="745" y="141" font-size="11" fill="#0f6e56" text-anchor="middle">estado PROCESSING</text>
+
+  <line x1="190" y1="115" x2="248" y2="115" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#f)"/>
+  <line x1="400" y1="115" x2="458" y2="115" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#f)"/>
+  <line x1="610" y1="115" x2="668" y2="115" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#f)"/>
+
+  <!-- Fase worker -->
+  <line x1="745" y1="150" x2="745" y2="200" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#f)"/>
+
+  <rect x="595" y="202" width="225" height="70" rx="8" fill="#faeeda" stroke="#854f0b"/>
+  <text x="707" y="228" font-size="13" font-weight="600" fill="#633806" text-anchor="middle">5 · route_event(event)</text>
+  <text x="707" y="248" font-size="11" fill="#854f0b" text-anchor="middle">HANDLERS exacto → DOMAIN_HANDLERS</text>
+  <text x="707" y="262" font-size="11" fill="#854f0b" text-anchor="middle">→ handle_unknown (nunca explota)</text>
+
+  <!-- Resultados -->
+  <rect x="290" y="320" width="220" height="70" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+  <text x="400" y="348" font-size="13" font-weight="600" fill="#085041" text-anchor="middle">✔ PROCESSED</text>
+  <text x="400" y="370" font-size="11" fill="#0f6e56" text-anchor="middle">processed_at · error_message limpio</text>
+
+  <rect x="595" y="320" width="225" height="70" rx="8" fill="#fdeaea" stroke="#a33b3b"/>
+  <text x="707" y="343" font-size="13" font-weight="600" fill="#7c2929" text-anchor="middle">✘ excepción → FAILED</text>
+  <text x="707" y="362" font-size="11" fill="#a33b3b" text-anchor="middle">error_message guardado · reintento con</text>
+  <text x="707" y="377" font-size="11" fill="#a33b3b" text-anchor="middle">backoff exponencial (hasta 5 veces)</text>
+
+  <line x1="640" y1="272" x2="490" y2="320" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#f)"/>
+  <text x="545" y="295" font-size="11" fill="#5f5e5a">sin error</text>
+
+  <line x1="707" y1="272" x2="707" y2="318" stroke="#a33b3b" stroke-width="1.5" marker-end="url(#frojo)"/>
+  <text x="719" y="298" font-size="11" fill="#a33b3b">error</text>
+
+  <path d="M 820 355 C 850 355 850 237 822 237" fill="none" stroke="#a33b3b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#frojo)"/>
+  <text x="838" y="300" font-size="11" fill="#a33b3b" text-anchor="middle" transform="rotate(90 838 300)">retry</text>
+
+  <!-- Consulta -->
+  <rect x="40" y="320" width="220" height="70" rx="8" fill="#f1efe8" stroke="#b4b2a9"/>
+  <text x="150" y="348" font-size="13" font-weight="600" fill="#444441" text-anchor="middle">6 · el productor consulta</text>
+  <text x="150" y="370" font-size="11" fill="#5f5e5a" text-anchor="middle">GET /api/v1/events/{uuid}/</text>
+
+  <line x1="288" y1="355" x2="262" y2="355" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#f)"/>
+</svg>

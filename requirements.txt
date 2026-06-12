@@ -1,0 +1,25 @@
+# --- Core ---
+Django==5.2.3
+djangorestframework==3.16.0
+
+# --- Procesamiento asíncrono ---
+celery==5.5.3
+redis==6.2.0
+
+# --- Base de datos ---
+psycopg[binary]==3.2.9
+
+# --- Documentación viva (OpenAPI 3 / Swagger) ---
+drf-spectacular==0.28.0
+
+# --- Configuración por variables de entorno ---
+django-environ==0.12.0
+
+# --- Utilidades API ---
+django-cors-headers==4.7.0
+
+# --- Cliente HTTP (envío de webhooks a otros servicios Essenz) ---
+requests==2.32.4
+
+# --- Servidor WSGI (también usado en dev dentro de Docker si se desea) ---
+gunicorn==23.0.0
