@@ -1,4 +1,13 @@
+<img src=".github/banner.png" alt="Essenz Events: recibe los eventos y los procesa en segundo plano" width="100%">
+
 # Essenz Events
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
+![Celery](https://img.shields.io/badge/Celery-37814A?style=flat-square&logo=celery&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
 Centro unificado de eventos del ecosistema Essenz (Nivel 1 — Fundación, Proyecto 3).
 Todos los microservicios publican aquí sus eventos de dominio; el procesamiento es
@@ -116,3 +125,18 @@ essenz-events/
 - Autenticación servicio-a-servicio (JWT de essenz-auth o API keys) en la ingesta.
 - Activar el webhook real hacia Essenz Notifications en `handle_user_registered`.
 - Dead-letter: reproceso manual de eventos `FAILED` desde el admin.
+
+## El ecosistema Essenz
+
+| Repositorio | Qué hace |
+| --- | --- |
+| [essenz-master-orchestrator](https://github.com/RSNxru/essenz-master-orchestrator) | Gateway y Docker Compose que levantan los tres servicios |
+| [essenz-auth](https://github.com/RSNxru/essenz-auth) | Usuarios, roles y tokens JWT |
+| [essenz-notifications](https://github.com/RSNxru/essenz-notifications) | Envío por Email, Telegram, Discord y WhatsApp |
+| **essenz-events** (este repositorio) | Registro y procesamiento asíncrono de eventos |
+| [essenz-securescan](https://github.com/RSNxru/essenz-securescan) | Escáner de dependencias vulnerables |
+| [essenz-portal](https://github.com/RSNxru/essenz-portal) | Landing y acceso a los proyectos |
+
+---
+
+Hecho por [Jesús Ríos Valdivia](https://github.com/RSNxru). Más proyectos en [nxru.me](https://www.nxru.me).
